@@ -1,16 +1,16 @@
 name: build-ios
 
-# 私有源码 → 公开壳仓构建：公开仓的标准 runner 免额度，不消耗私有仓的 Actions 分钟。
+# iOS 未签名 IPA 构建流程。
 # 触发方式：
-#   1) 手动 workflow_dispatch（本地一条 gh workflow run 即可）
-#   2) 每天定时巡检：源码有新提交才真正编译，没变化直接跳过，省得白跑
+#   1) 手动 workflow_dispatch
+#   2) 每周定时巡检：源码有新提交才真正编译，没变化直接跳过
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 2 * * *"
+    - cron: "17 2 * * 1"
 
-# 最小权限：只需要读自己的仓库（源码走 PAT，不靠这个）
+# 最小权限：本仓库自身只需读取（源码检出使用单独的只读凭据）
 permissions:
   contents: read
 
